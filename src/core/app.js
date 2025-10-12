@@ -33,6 +33,10 @@ export class App {
         this.player = null; // Will hold PlayerCharacter instance
         this.characterController = new CharacterController(this.sceneManager.camera, this.sceneManager.scene);
         
+        // Collision system
+        const { CollisionManager } = await import('../physics/collision-manager.js');
+        this.collisionManager = new CollisionManager(0.5);
+        
         // Initialize dungeon manager
         this.dungeonManager = new DungeonManager(this);
 
@@ -77,11 +81,18 @@ export class App {
             // Set targets for controllers
             this.characterController.setCharacter(this.player.model);
             this.cameraController.setTarget(this.player.model);
+            // provide collision to controller
+            this.characterController.setCollisionManager(this.collisionManager);
 
             const seed = Date.now(); // TODO: Allow user input for seed
             
             // Get the calculated start position from the dungeon manager
             const startPosition = await this.dungeonManager.startNewDungeon(seed);
+            // build collision grid from placed map
+            this.collisionManager.buildFromMap(this.mapManager);
+            // snap spawn to floor height
+            const h = this.collisionManager.getHeightAt(startPosition.x, startPosition.z);
+            if (h != null) startPosition.y = h;
             
             // Apply start position to the player character model
             this.player.model.position.copy(startPosition);

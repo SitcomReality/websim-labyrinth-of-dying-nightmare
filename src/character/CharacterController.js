@@ -30,6 +30,8 @@ export class CharacterController {
 
         // Helper objects
         this.raycaster = new THREE.Raycaster();
+        // Collision
+        this.collision = null;
     }
 
     setCharacter(character) {
@@ -40,30 +42,20 @@ export class CharacterController {
             this.character.rotation.set(0, 0, 0);
         }
     }
+    
+    setCollisionManager(cm) { this.collision = cm; }
 
     update(delta, inputManager) {
         if (!this.character) return;
 
         // --- Ground Check ---
-        const groundCheckOrigin = this.character.position.clone().add(new THREE.Vector3(0, this.groundCheckOffset, 0));
-        this.raycaster.set(groundCheckOrigin, new THREE.Vector3(0, -1, 0));
-        const collidableObjects = this.scene.children.filter(c => c !== this.character);
-        const intersects = this.raycaster.intersectObjects(collidableObjects, true);
-
-        this.isGrounded = false;
-        if (intersects.length > 0) {
-            const distanceToGround = intersects[0].distance;
-            if (distanceToGround < this.groundCheckDistance + this.groundCheckOffset) {
-                this.isGrounded = true;
-                this.character.position.y = intersects[0].point.y;
-                if (this.velocity.y < 0) {
-                    this.velocity.y = 0;
-                }
-            }
-        }
-
-        // --- Gravity ---
-        if (!this.isGrounded) {
+        // Remove raycast ground check; use collision grid instead
+        const floorYHere = this.collision?.getHeightAt(this.character.position.x, this.character.position.z);
+        this.isGrounded = floorYHere != null && Math.abs(this.character.position.y - floorYHere) < 0.05;
+        if (this.isGrounded) {
+            this.character.position.y = floorYHere;
+            if (this.velocity.y < 0) this.velocity.y = 0;
+        } else {
             this.velocity.y += this.stats.gravity * delta;
         }
 
@@ -139,15 +131,23 @@ export class CharacterController {
             this.character.rotation.y += rotDiff * this.stats.rotationLerp;
         }
         
-        // --- Jumping ---
-        if (inputManager.isKeyPressed('Space') && this.isGrounded) {
+        // --- Jumping with grid floor snap ---
+        if (inputManager.isKeyPressed('Space') && this.collision && this.collision.isWalkable(nx, nz) && this.isGrounded) {
             this.jump();
         }
-
-        // --- Apply velocity to character position ---
-        this.character.position.x += this.velocity.x * delta;
-        this.character.position.y += this.velocity.y * delta;
-        this.character.position.z += this.velocity.z * delta;
+        const floorYN = this.collision?.getHeightAt(this.character.position.x, this.character.position.z);
+        if (floorYN != null) {
+            this.character.position.y += this.velocity.y * delta;
+            if (this.character.position.y <= floorYN) {
+                this.character.position.y = floorYN;
+                this.velocity.y = 0;
+                this.isGrounded = true;
+            } else {
+                this.isGrounded = false;
+            }
+        } else {
+            this.character.position.y += this.velocity.y * delta;
+        }
     }
 
     jump() {

@@ -48,18 +48,22 @@ export class CharacterController {
     update(delta, inputManager) {
         if (!this.character) return;
 
-        // --- Ground Check ---
-        // Remove raycast ground check; use collision grid instead
+        // --- Gravity and Vertical Movement ---
         const floorYHere = this.collision?.getHeightAt(this.character.position.x, this.character.position.z);
-        this.isGrounded = floorYHere != null && Math.abs(this.character.position.y - floorYHere) < 0.05;
+        
+        // Check if character is currently grounded/snapped to floor. Use a slightly larger tolerance to prevent falling immediately after spawning slightly elevated.
+        this.isGrounded = floorYHere != null && Math.abs(this.character.position.y - floorYHere) < 0.2; 
+        
         if (this.isGrounded) {
+            // Snap to floor if close enough, and reset vertical velocity if moving downwards
             this.character.position.y = floorYHere;
-            if (this.velocity.y < 0) this.velocity.y = 0;
+            if (this.velocity.y <= 0.01) this.velocity.y = 0;
         } else {
+            // Apply gravity
             this.velocity.y += this.stats.gravity * delta;
         }
 
-        // --- Input and Movement ---
+        // --- Horizontal Movement Calculation ---
         const isRunning = inputManager.isKeyPressed('ShiftLeft') || inputManager.isKeyPressed('ShiftRight');
         const currentSpeed = this.stats.moveSpeed * (isRunning ? this.stats.runSpeedMultiplier : 1.0);
         const isRightMouseDown = inputManager.isMouseButtonPressed(2);
@@ -69,6 +73,10 @@ export class CharacterController {
         else if (inputManager.isKeyPressed('KeyS')) moveDirection.z = -1;
         if (inputManager.isKeyPressed('KeyA')) moveDirection.x = -1;
         else if (inputManager.isKeyPressed('KeyD')) moveDirection.x = 1;
+
+        // Reset horizontal velocity unless input is detected
+        this.velocity.x = 0;
+        this.velocity.z = 0;
 
         // Get camera's forward and right vectors, ignoring verticality
         const cameraForward = new THREE.Vector3();
@@ -81,7 +89,7 @@ export class CharacterController {
 
         if (moveDirection.lengthSq() > 0) {
             if (isRightMouseDown) {
-                // Right mouse down: Character faces movement direction. A/D strafe.
+                // Right mouse down: Character faces camera direction. A/D strafe relative to camera.
                 const worldMoveDirection = cameraForward.clone().multiplyScalar(moveDirection.z)
                     .add(cameraRight.clone().multiplyScalar(-moveDirection.x));
                 worldMoveDirection.normalize();
@@ -115,8 +123,6 @@ export class CharacterController {
             }
         } else {
             // No movement input
-            this.velocity.x = 0;
-            this.velocity.z = 0;
             targetRotationY = this.character.rotation.y;
             this.animationState.forward = 0;
             this.animationState.strafe = 0;
@@ -131,13 +137,54 @@ export class CharacterController {
             this.character.rotation.y += rotDiff * this.stats.rotationLerp;
         }
         
-        // --- Jumping with grid floor snap ---
-        if (inputManager.isKeyPressed('Space') && this.collision && this.collision.isWalkable(nx, nz) && this.isGrounded) {
+        // --- Apply Horizontal Movement & Collision ---
+        const dx = this.velocity.x * delta;
+        const dz = this.velocity.z * delta;
+        const currentX = this.character.position.x;
+        const currentZ = this.character.position.z;
+        const nextX = currentX + dx;
+        const nextZ = currentZ + dz;
+        
+        let actualX = currentX;
+        let actualZ = currentZ;
+
+        // Perform basic collision check (check if the intended new center point is walkable)
+        if (this.collision && (dx !== 0 || dz !== 0)) {
+             // 1. Try moving diagonally (X and Z)
+            if (this.collision.isWalkable(nextX, nextZ)) {
+                actualX = nextX;
+                actualZ = nextZ;
+            } 
+            // 2. If blocked diagonally, try moving along X axis only
+            else if (dx !== 0 && this.collision.isWalkable(nextX, currentZ)) {
+                actualX = nextX;
+            }
+            // 3. If blocked diagonally and X, try moving along Z axis only
+            else if (dz !== 0 && this.collision.isWalkable(currentX, nextZ)) {
+                actualZ = nextZ;
+            }
+        } else {
+            // Free movement if no collision manager or no movement input
+            actualX = nextX;
+            actualZ = nextZ;
+        }
+        
+        this.character.position.x = actualX;
+        this.character.position.z = actualZ;
+        
+
+        // --- Jumping ---
+        // Fix ReferenceError: use character position for isWalkable check
+        if (inputManager.isKeyPressed('Space') && this.collision && this.collision.isWalkable(this.character.position.x, this.character.position.z) && this.isGrounded) {
             this.jump();
         }
+
+        // --- Apply Vertical Velocity & Final Floor Snap ---
+        this.character.position.y += this.velocity.y * delta;
+        
         const floorYN = this.collision?.getHeightAt(this.character.position.x, this.character.position.z);
+
         if (floorYN != null) {
-            this.character.position.y += this.velocity.y * delta;
             if (this.character.position.y <= floorYN) {
                 this.character.position.y = floorYN;
                 this.velocity.y = 0;
@@ -146,7 +193,8 @@ export class CharacterController {
                 this.isGrounded = false;
             }
         } else {
-            this.character.position.y += this.velocity.y * delta;
+            // If we are outside the map bounds (floorYN is null), we are falling/floating in the void.
+            this.isGrounded = false;
         }
     }
 

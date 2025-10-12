@@ -92,7 +92,7 @@ export class App {
             this.collisionManager.buildFromMap(this.mapManager);
             // snap spawn to floor height
             const h = this.collisionManager.getHeightAt(startPosition.x, startPosition.z);
-            if (h != null) startPosition.y = h;
+            if (h != null) startPosition.y = h + 0.05; // Raise character slightly above the floor
             
             // Apply start position to the player character model
             this.player.model.position.copy(startPosition);

@@ -52,10 +52,12 @@ export class CharacterController {
         const floorYHere = this.collision?.getHeightAt(this.character.position.x, this.character.position.z);
         
         // Check if character is currently grounded/snapped to floor. Use a slightly larger tolerance to prevent falling immediately after spawning slightly elevated.
-        this.isGrounded = floorYHere != null && Math.abs(this.character.position.y - floorYHere) < 0.2; 
+        // Use a small tolerance so short upward movement from a jump isn't immediately considered grounded.
+        this.isGrounded = floorYHere != null && (this.character.position.y - floorYHere) <= 0.05; 
         
         if (this.isGrounded) {
             // Snap to floor if close enough, and reset vertical velocity if moving downwards
+            // Only snap when character is at or slightly below the floor threshold
             this.character.position.y = floorYHere;
             if (this.velocity.y <= 0.01) this.velocity.y = 0;
         } else {
@@ -185,7 +187,8 @@ export class CharacterController {
         const floorYN = this.collision?.getHeightAt(this.character.position.x, this.character.position.z);
 
         if (floorYN != null) {
-            if (this.character.position.y <= floorYN) {
+            // Only snap to floor when we've moved to or below the floor plane (allow small airborne clearance)
+            if (this.character.position.y <= floorYN + 0.05) {
                 this.character.position.y = floorYN;
                 this.velocity.y = 0;
                 this.isGrounded = true;

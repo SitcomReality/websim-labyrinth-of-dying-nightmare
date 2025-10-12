@@ -1,0 +1,463 @@
+{
+  "metadata": {
+    "name": "stairsDownShopA",
+    "objectCount": 26,
+    "lastModified": 1760155154691
+  },
+  "mapData": {
+    "name": "stairsDownShopA",
+    "formatVersion": "2.0",
+    "metadata": {
+      "tags": {
+        "typeTags": [
+          "level-transition"
+        ],
+        "themeTags": [],
+        "gameplayTags": [
+          "level-transition",
+          "shop"
+        ]
+      }
+    },
+    "defs": {
+      "Connection Point": {
+        "type": "shape",
+        "data": {
+          "name": "Connection Point",
+          "type": "shape",
+          "config": {
+            "type": "connector",
+            "direction": "north",
+            "connectionType": "corridor",
+            "color": 4890367,
+            "spriteColor": 4890367
+          }
+        }
+      },
+      "stairs long": {
+        "type": "model"
+      },
+      "floor tile large": {
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
+      },
+      "table long tablecloth": {
+        "type": "model"
+      },
+      "wall archedwindow gated": {
+        "type": "model"
+      },
+      "wall corner": {
+        "type": "model"
+      },
+      "wall sloped": {
+        "type": "model"
+      },
+      "wall": {
+        "type": "model"
+      },
+      "floor tile small weeds B": {
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
+      },
+      "floor tile small weeds A": {
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
+      },
+      "floor tile small decorated": {
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
+      },
+      "floor tile small": {
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
+      },
+      "NPC": {
+        "type": "shape",
+        "data": {
+          "name": "NPC",
+          "type": "npc",
+          "config": {
+            "type": "npc",
+            "npcType": "generic",
+            "color": 16777215,
+            "spriteColor": 4890367,
+            "propA": "",
+            "propB": ""
+          }
+        }
+      },
+      "Point Light": {
+        "type": "light",
+        "data": {
+          "name": "Point Light",
+          "type": "light",
+          "config": {
+            "type": "point",
+            "color": 15834121,
+            "intensity": 4,
+            "distance": 2,
+            "decay": 1,
+            "castShadow": true,
+            "spriteColor": 16776960
+          },
+          "flickering": false,
+          "flickerSpeed": 0.06,
+          "flickerIntensity": 0.4,
+          "effectType": "noise",
+          "effectSpeed": 0.06,
+          "effectIntensity": 0.4
+        }
+      }
+    },
+    "instances": {
+      "Connection Point": [
+        {
+          "id": "obj_1760147445724_0tic0p91g",
+          "pos": [
+            0,
+            0,
+            2
+          ],
+          "rot": [
+            0,
+            -1.5708,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760155081591_ll5feawfr",
+          "pos": [
+            28,
+            -8,
+            2
+          ],
+          "rot": [
+            0,
+            -1.5708,
+            0
+          ],
+          "data": {
+            "name": "Connection Point",
+            "type": "connector",
+            "config": {
+              "type": "connector",
+              "direction": "north",
+              "connectionType": "corridor",
+              "color": 4890367,
+              "spriteColor": 4890367
+            }
+          }
+        }
+      ],
+      "stairs long": [
+        {
+          "id": "obj_1760154204174_6rbxx5ozx",
+          "pos": [
+            0,
+            -4,
+            2
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760155033164_t2kjus04e",
+          "pos": [
+            19.5,
+            -8,
+            2
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        }
+      ],
+      "floor tile large": [
+        {
+          "id": "obj_1760154285233_jcsvsptwo",
+          "pos": [
+            10,
+            -4,
+            2
+          ]
+        },
+        {
+          "id": "obj_1760154301185_6uo3vaur2",
+          "pos": [
+            14,
+            -4,
+            2
+          ]
+        },
+        {
+          "id": "obj_1760154305479_2r6smmqys",
+          "pos": [
+            18,
+            -4,
+            2
+          ]
+        },
+        {
+          "id": "obj_1760154354707_o9kglvnxe",
+          "pos": [
+            14,
+            -4,
+            6
+          ]
+        }
+      ],
+      "table long tablecloth": [
+        {
+          "id": "obj_1760154401231_rg82i1j1c",
+          "pos": [
+            14,
+            -4,
+            5
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        }
+      ],
+      "wall archedwindow gated": [
+        {
+          "id": "obj_1760154420530_57z0zqz80",
+          "pos": [
+            14,
+            -4,
+            8
+          ]
+        }
+      ],
+      "wall corner": [
+        {
+          "id": "obj_1760154499421_vcfz2sjgg",
+          "pos": [
+            10,
+            -4,
+            4
+          ]
+        },
+        {
+          "id": "obj_1760154507068_yaw2lhnmc",
+          "pos": [
+            10,
+            -4,
+            8
+          ],
+          "rot": [
+            0,
+            3.1416,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760154523143_sh37b109j",
+          "pos": [
+            18,
+            -4,
+            8
+          ],
+          "rot": [
+            0,
+            4.7124,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760154528041_2oag8g214",
+          "pos": [
+            18,
+            -4,
+            4
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        }
+      ],
+      "wall sloped": [
+        {
+          "id": "obj_1760154575336_k758l5434",
+          "pos": [
+            6,
+            -4,
+            4
+          ],
+          "rot": [
+            0,
+            3.1416,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760154589651_d06qzy3ec",
+          "pos": [
+            6,
+            -4,
+            0
+          ],
+          "rot": [
+            0,
+            3.1416,
+            0
+          ]
+        }
+      ],
+      "wall": [
+        {
+          "id": "obj_1760154601952_k8ngyyp78",
+          "pos": [
+            10,
+            -4,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760154603569_lpz9s5nde",
+          "pos": [
+            14,
+            -4,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760154605563_ozkd9r427",
+          "pos": [
+            18,
+            -4,
+            0
+          ]
+        }
+      ],
+      "floor tile small weeds B": [
+        {
+          "id": "obj_1760154762486_0ovq25bpt",
+          "pos": [
+            17,
+            -4,
+            7
+          ],
+          "rot": [
+            0,
+            -4.7124,
+            0
+          ]
+        }
+      ],
+      "floor tile small weeds A": [
+        {
+          "id": "obj_1760154775655_3rtsnjzqf",
+          "pos": [
+            11,
+            -4,
+            5
+          ]
+        }
+      ],
+      "floor tile small decorated": [
+        {
+          "id": "obj_1760154829721_qnpz9ycak",
+          "pos": [
+            11,
+            -4,
+            7
+          ]
+        }
+      ],
+      "floor tile small": [
+        {
+          "id": "obj_1760154835886_wt5q0496z",
+          "pos": [
+            17,
+            -4,
+            5
+          ]
+        }
+      ],
+      "NPC": [
+        {
+          "id": "obj_1760154862804_1hnv6n1xr",
+          "pos": [
+            14,
+            -4,
+            7
+          ],
+          "obId": "shopkeeper"
+        }
+      ],
+      "Point Light": [
+        {
+          "id": "obj_1760154891538_34mt36asw",
+          "pos": [
+            11,
+            -3.2,
+            7
+          ]
+        },
+        {
+          "id": "obj_1760154958226_9lwfzh51i",
+          "pos": [
+            14,
+            -2,
+            9
+          ],
+          "data": {
+            "name": "Point Light",
+            "type": "light",
+            "config": {
+              "type": "point",
+              "color": 3191539,
+              "intensity": 3,
+              "distance": 12,
+              "decay": 0.5,
+              "castShadow": true,
+              "spriteColor": 16776960
+            },
+            "flickering": false,
+            "flickerSpeed": 0.1,
+            "flickerIntensity": 0.3,
+            "effectType": "none",
+            "effectSpeed": 0.1,
+            "effectIntensity": 0.3
+          }
+        }
+      ]
+    }
+  }
+}

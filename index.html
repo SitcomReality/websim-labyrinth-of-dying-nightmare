@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untitled Generic Dungeon Game</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/loading.css">
+    <link rel="stylesheet" href="styles/game-ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>Loading Dungeon</h1>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+            <p id="loading-status">Initializing...</p>
+        </div>
+    </div>
+    
+    <div id="splash-screen" class="screen">
+      <div style="text-align:center;max-width:480px;padding:24px;border:1px solid #2a2a2a;border-radius:8px;background:#111;">
+        <h1 style="margin-bottom:12px;font-weight:600;">Untitled Generic Dungeon Game</h1>
+        <p style="color:#aaa;margin-bottom:16px;">Procedural, infinitely descending dungeons with intermission shops.</p>
+        <button id="new-game-btn" class="tool-btn" style="font-size:14px;padding:10px 16px;">New Game</button>
+      </div>
+    </div>
+
+    <div id="character-select-screen" class="screen">
+        <div class="screen-content">
+            <h1>Choose your Kit</h1>
+            <div id="kit-selection" class="kit-selection-container">
+                <div class="kit-card" data-kit="Knight">
+                    <img src="char-knight.png" alt="Knight">
+                    <h2>Knight</h2>
+                </div>
+                <div class="kit-card" data-kit="Rogue">
+                    <img src="char-rogue.png" alt="Rogue">
+                    <h2>Rogue</h2>
+                </div>
+                <div class="kit-card" data-kit="Mage">
+                    <img src="char-mage.png" alt="Mage">
+                    <h2>Mage</h2>
+                </div>
+                <div class="kit-card" data-kit="Barbarian">
+                    <img src="char-barbarian.png" alt="Barbarian">
+                    <h2>Barbarian</h2>
+                </div>
+            </div>
+            <button id="confirm-kit-btn" class="tool-btn" style="font-size:14px;padding:10px 16px;" disabled>Embark</button>
+        </div>
+    </div>
+    
+    <div id="gameplay-screen" class="screen">
+        <div id="canvas-container"></div>
+        <div id="game-ui-container"></div>
+        <!-- Gameplay UI elements will go here later -->
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+            "gltf-loader": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js",
+            "draco-loader": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js",
+            "marked": "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js",
+            "dompurify": "https://cdn.jsdelivr.net/npm/dompurify/dist/purify.es.min.js",
+            "fflate": "https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js",
+            "pako": "https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.esm.mjs",
+            "skeleton-utils": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/SkeletonUtils.js"
+        }
+    }
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
+          try {
+            const swUrl = new URL('./sw.js', window.location.href).toString();
+            const resp = await fetch(swUrl, { cache: 'no-store' });
+            if (resp.ok && !resp.redirected) await navigator.serviceWorker.register(swUrl);
+            else console.warn('ServiceWorker registration skipped: script redirects or not OK.');
+          } catch (err) {
+            console.warn('ServiceWorker check failed, skipping registration:', err);
+          }
+        });
+      }
+    </script>
+    <script type="module" src="src/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

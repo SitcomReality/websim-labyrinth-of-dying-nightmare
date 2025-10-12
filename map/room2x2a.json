@@ -1,0 +1,228 @@
+{
+  "metadata": {
+    "name": "room2x2a",
+    "objectCount": 14,
+    "lastModified": 1760152899316
+  },
+  "mapData": {
+    "name": "room2x2a",
+    "formatVersion": "2.0",
+    "metadata": {
+      "tags": {
+        "typeTags": [
+          "deadend",
+          "room"
+        ],
+        "themeTags": [],
+        "gameplayTags": []
+      }
+    },
+    "defs": {
+      "floor wood large": {
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
+      },
+      "wall": {
+        "type": "model"
+      },
+      "Connection Point": {
+        "type": "shape",
+        "data": {
+          "name": "Connection Point",
+          "type": "shape",
+          "config": {
+            "type": "connector",
+            "direction": "north",
+            "connectionType": "corridor",
+            "color": 4890367,
+            "spriteColor": 4890367
+          }
+        }
+      },
+      "wall window closed": {
+        "type": "model"
+      },
+      "torch mounted": {
+        "type": "model"
+      },
+      "Point Light": {
+        "type": "light",
+        "data": {
+          "name": "Point Light",
+          "type": "light",
+          "config": {
+            "type": "point",
+            "color": 16745231,
+            "intensity": 3,
+            "distance": 9,
+            "decay": 1,
+            "castShadow": true,
+            "spriteColor": 16776960
+          },
+          "flickering": true,
+          "flickerSpeed": 0.06,
+          "flickerIntensity": 0.3,
+          "effectType": "flicker",
+          "effectSpeed": 0.06,
+          "effectIntensity": 0.3
+        }
+      }
+    },
+    "instances": {
+      "floor wood large": [
+        {
+          "id": "obj_1760147346799_2xitsghwp",
+          "pos": [
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "obj_1760152578360_tr1idydxi",
+          "pos": [
+            6,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "obj_1760152718311_tvetl49zc",
+          "pos": [
+            2,
+            0,
+            6
+          ]
+        },
+        {
+          "id": "obj_1760152720631_8jfy8nlx9",
+          "pos": [
+            6,
+            0,
+            6
+          ]
+        }
+      ],
+      "wall": [
+        {
+          "id": "obj_1760147408233_q0qyinghy",
+          "pos": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760152587523_h280e7t01",
+          "pos": [
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760152753006_b5e0y4hq7",
+          "pos": [
+            6,
+            0,
+            8
+          ]
+        },
+        {
+          "id": "obj_1760152754254_v46mgpg95",
+          "pos": [
+            2,
+            0,
+            8
+          ]
+        },
+        {
+          "id": "obj_1760152778786_62nk0d9d4",
+          "pos": [
+            0,
+            0,
+            6
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        }
+      ],
+      "Connection Point": [
+        {
+          "id": "obj_1760147445724_0tic0p91g",
+          "pos": [
+            0,
+            0,
+            2
+          ],
+          "rot": [
+            0,
+            -1.5708,
+            0
+          ]
+        }
+      ],
+      "wall window closed": [
+        {
+          "id": "obj_1760152441441_w5tz2rqyd",
+          "pos": [
+            8,
+            0,
+            2
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760152738985_yqgzbkeqx",
+          "pos": [
+            8,
+            0,
+            6
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        }
+      ],
+      "torch mounted": [
+        {
+          "id": "obj_1760152795795_n520muk2s",
+          "pos": [
+            4,
+            2.5226,
+            7.72
+          ],
+          "rot": [
+            0,
+            3.1416,
+            0
+          ]
+        }
+      ],
+      "Point Light": [
+        {
+          "id": "obj_1760152814131_41o2q1b4d",
+          "pos": [
+            4,
+            3.5,
+            7.3
+          ]
+        }
+      ]
+    }
+  }
+}

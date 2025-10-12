@@ -1,0 +1,280 @@
+{
+  "metadata": {
+    "name": "junctionA",
+    "objectCount": 18,
+    "lastModified": 1760152188593
+  },
+  "mapData": {
+    "name": "junctionA",
+    "formatVersion": "2.0",
+    "metadata": {
+      "tags": {
+        "typeTags": [
+          "junction"
+        ],
+        "themeTags": [],
+        "gameplayTags": []
+      }
+    },
+    "defs": {
+      "floor wood large": {
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
+      },
+      "wall": {
+        "type": "model"
+      },
+      "Connection Point": {
+        "type": "shape",
+        "data": {
+          "name": "Connection Point",
+          "type": "shape",
+          "config": {
+            "type": "connector",
+            "direction": "north",
+            "connectionType": "corridor",
+            "color": 4890367,
+            "spriteColor": 4890367
+          }
+        }
+      },
+      "Point Light": {
+        "type": "light",
+        "data": {
+          "name": "Point Light",
+          "type": "light",
+          "config": {
+            "type": "point",
+            "color": 16749594,
+            "intensity": 3,
+            "distance": 7,
+            "decay": 0.6,
+            "castShadow": true,
+            "spriteColor": 16776960
+          },
+          "flickering": true,
+          "flickerSpeed": 0.035,
+          "flickerIntensity": 0.3,
+          "effectType": "flicker",
+          "effectSpeed": 0.035,
+          "effectIntensity": 0.3
+        }
+      },
+      "torch mounted": {
+        "type": "model"
+      },
+      "wall half": {
+        "type": "model"
+      },
+      "wall corner": {
+        "type": "model"
+      }
+    },
+    "instances": {
+      "floor wood large": [
+        {
+          "id": "obj_1760147346799_2xitsghwp",
+          "pos": [
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "obj_1760152007460_ejfazctam",
+          "pos": [
+            6,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "obj_1760152009027_edefqf0ox",
+          "pos": [
+            10,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "obj_1760152139262_2j82t32ws",
+          "pos": [
+            6,
+            0,
+            6
+          ]
+        }
+      ],
+      "wall": [
+        {
+          "id": "obj_1760147408233_q0qyinghy",
+          "pos": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760151953359_mdf7ud21a",
+          "pos": [
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760151954855_7th0pbcmg",
+          "pos": [
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "Connection Point": [
+        {
+          "id": "obj_1760147445724_0tic0p91g",
+          "pos": [
+            0,
+            0,
+            2
+          ],
+          "rot": [
+            0,
+            -1.5708,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760147452031_z44di8mv0",
+          "pos": [
+            12,
+            0,
+            2
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760152171073_d4h8hz2h1",
+          "pos": [
+            6,
+            0,
+            8
+          ],
+          "data": {
+            "name": "Connection Point",
+            "type": "connector",
+            "config": {
+              "type": "connector",
+              "direction": "north",
+              "connectionType": "corridor",
+              "color": 4890367,
+              "spriteColor": 4890367
+            }
+          }
+        }
+      ],
+      "Point Light": [
+        {
+          "id": "obj_1760147802231_tw1uh9d51",
+          "pos": [
+            2,
+            2.6338,
+            3.41
+          ]
+        }
+      ],
+      "torch mounted": [
+        {
+          "id": "obj_1760151194745_xo1phmf3r",
+          "pos": [
+            2,
+            2,
+            3.82
+          ],
+          "rot": [
+            0,
+            3.1416,
+            0
+          ]
+        }
+      ],
+      "wall half": [
+        {
+          "id": "obj_1760152071535_zb525zf0u",
+          "pos": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "id": "obj_1760152073838_nx2dknfah",
+          "pos": [
+            10,
+            0,
+            4
+          ]
+        },
+        {
+          "id": "obj_1760152153914_ht9cswits",
+          "pos": [
+            8,
+            0,
+            8
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760152155965_khlo7jryj",
+          "pos": [
+            4,
+            0,
+            8
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        }
+      ],
+      "wall corner": [
+        {
+          "id": "obj_1760152090538_9mmr44rf0",
+          "pos": [
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "id": "obj_1760152095145_2h7ihy7dp",
+          "pos": [
+            8,
+            0,
+            4
+          ],
+          "rot": [
+            0,
+            1.5708,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

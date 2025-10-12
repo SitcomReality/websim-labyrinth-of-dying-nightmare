@@ -1,0 +1,161 @@
+{
+  "metadata": {
+    "name": "deadend1a",
+    "objectCount": 7,
+    "lastModified": 1760152414972
+  },
+  "mapData": {
+    "name": "deadend1a",
+    "formatVersion": "2.0",
+    "metadata": {
+      "tags": {
+        "typeTags": [
+          "deadend"
+        ],
+        "themeTags": [],
+        "gameplayTags": []
+      }
+    },
+    "defs": {
+      "floor wood large": {
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
+      },
+      "wall": {
+        "type": "model"
+      },
+      "Connection Point": {
+        "type": "shape",
+        "data": {
+          "name": "Connection Point",
+          "type": "shape",
+          "config": {
+            "type": "connector",
+            "direction": "north",
+            "connectionType": "corridor",
+            "color": 4890367,
+            "spriteColor": 4890367
+          }
+        }
+      },
+      "Point Light": {
+        "type": "light",
+        "data": {
+          "name": "Point Light",
+          "type": "light",
+          "config": {
+            "type": "point",
+            "color": 16749594,
+            "intensity": 3,
+            "distance": 7,
+            "decay": 0.6,
+            "castShadow": true,
+            "spriteColor": 16776960
+          },
+          "flickering": true,
+          "flickerSpeed": 0.035,
+          "flickerIntensity": 0.3,
+          "effectType": "flicker",
+          "effectSpeed": 0.035,
+          "effectIntensity": 0.3
+        }
+      },
+      "torch mounted": {
+        "type": "model"
+      },
+      "wall shelves": {
+        "type": "model"
+      }
+    },
+    "instances": {
+      "floor wood large": [
+        {
+          "id": "obj_1760147346799_2xitsghwp",
+          "pos": [
+            2,
+            0,
+            2
+          ]
+        }
+      ],
+      "wall": [
+        {
+          "id": "obj_1760147408233_q0qyinghy",
+          "pos": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "obj_1760152336780_il2o7bt1w",
+          "pos": [
+            2,
+            0,
+            4
+          ]
+        }
+      ],
+      "Connection Point": [
+        {
+          "id": "obj_1760147445724_0tic0p91g",
+          "pos": [
+            0,
+            0,
+            2
+          ],
+          "rot": [
+            0,
+            -1.5708,
+            0
+          ]
+        }
+      ],
+      "Point Light": [
+        {
+          "id": "obj_1760147802231_tw1uh9d51",
+          "pos": [
+            2,
+            2.6338,
+            3.41
+          ]
+        }
+      ],
+      "torch mounted": [
+        {
+          "id": "obj_1760151194745_xo1phmf3r",
+          "pos": [
+            2,
+            2,
+            3.82
+          ],
+          "rot": [
+            0,
+            3.1416,
+            0
+          ]
+        }
+      ],
+      "wall shelves": [
+        {
+          "id": "obj_1760152376026_75bxdlxxs",
+          "pos": [
+            4,
+            0,
+            2
+          ],
+          "rot": [
+            0,
+            -1.5708,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

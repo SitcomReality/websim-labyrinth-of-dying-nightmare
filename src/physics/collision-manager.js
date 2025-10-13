@@ -52,7 +52,10 @@ export class CollisionManager {
                 for (let ix = ix0; ix <= ix1; ix++) {
                     const cell = this.grid[iz * this.cols + ix];
                     cell.walk = true;
-                    cell.y = cell.y == null ? t.y : Math.max(cell.y, t.y);
+                    // Use the lowest encountered floor height for a cell so descending pieces
+                    // (stairs, sunken tiles) produce a walkable lower surface instead of being
+                    // overridden by adjacent higher tiles.
+                    cell.y = cell.y == null ? t.y : Math.min(cell.y, t.y);
                 }
             }
         }

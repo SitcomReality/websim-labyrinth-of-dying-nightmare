@@ -30,7 +30,7 @@ export class App {
         this.npcController = new (await import('../npc/npc-controller.js')).NPCController(this.sceneManager);
         
         // Initialize character systems
-        this.player = null; // Will hold PlayerCharacter instance
+        this.player = null;
         this.characterController = new CharacterController(this.sceneManager.camera, this.sceneManager.scene);
         
         // Collision system
@@ -66,7 +66,7 @@ export class App {
     async startNewGame(kit) {
         try {
             console.log(`Starting new game with kit: ${kit}`);
-            this.lastSelectedKit = kit; // Store for restarts
+            this.lastSelectedKit = kit;
 
             // Clear old player if exists
             if (this.player) {
@@ -81,10 +81,9 @@ export class App {
             // Set targets for controllers
             this.characterController.setCharacter(this.player.model);
             this.cameraController.setTarget(this.player.model);
-            // provide collision to controller
             this.characterController.setCollisionManager(this.collisionManager);
 
-            const seed = Date.now(); // TODO: Allow user input for seed
+            const seed = Date.now();
             
             // Get the calculated start position from the dungeon manager
             const startPosition = await this.dungeonManager.startNewDungeon(seed);
@@ -92,7 +91,7 @@ export class App {
             this.collisionManager.buildFromMap(this.mapManager);
             // snap spawn to floor height
             const h = this.collisionManager.getHeightAt(startPosition.x, startPosition.z);
-            if (h != null) startPosition.y = h + 0.2; // Raise character a bit more so initial jumps clear grounding tolerance
+            if (h != null) startPosition.y = h + 0.2;
             
             // Apply start position to the player character model
             this.player.model.position.copy(startPosition);
@@ -100,12 +99,10 @@ export class App {
             // Ensure character velocity is reset
             this.characterController.velocity.set(0, 0, 0);
 
-            // --- New: start camera in tall top-down birds-eye position (center of grid) ---
-            // Place camera at (0,50,0) looking straight down so each new game "swoops" into place consistently.
+            // Start camera in tall top-down birds-eye position
             this.sceneManager.camera.position.set(startPosition.x, 100, startPosition.z);
             this.cameraController.yaw = 0;
-            this.cameraController.pitch = Math.PI / 2 - 0.01; // near-vertical down
-            // Ensure camera immediately looks at center above the world (so initial render is correct)
+            this.cameraController.pitch = Math.PI / 2 - 0.01;
             this.sceneManager.camera.lookAt(startPosition.x, 0, startPosition.z);
 
             this.screenManager.transitionTo('gameplay', { kit });
@@ -116,27 +113,26 @@ export class App {
     }
 
     setupEventListeners() {
-        // Camera controller now only listens for mouse events
         this.inputManager.on('mousemove', (e) => this.cameraController.handleMouseMove(e));
         this.inputManager.on('mousedown', (e) => this.cameraController.handleMouseDown?.(e));
         this.inputManager.on('mouseup',   (e) => this.cameraController.handleMouseUp?.(e));
         this.inputManager.on('wheel',     (e) => this.cameraController.handleWheel(e));
         window.addEventListener('resize', () => this.handleResize());
-
-        // Remove the Spacebar shortcut for restarting the game.
-        // It's now used for jumping.
     }
 
     handleResize() { this.sceneManager.handleResize(); }
 
     animate() {
         requestAnimationFrame(() => this.animate());
-        const dt = 0.016; // A fixed delta time can be problematic, but fine for now
+        const dt = 0.016;
         
         // Update character controller if a player exists
         if (this.player) {
             this.characterController.update(dt, this.inputManager);
-            this.player.update(dt, this.characterController); // Pass controller for animation state info
+            this.player.update(dt, this.characterController);
+            
+            // Check if player entered a transition zone
+            this.dungeonManager.checkAndGenerateNextFloor(this.player.model.position);
         }
 
         this.cameraController.update(dt);

@@ -56,6 +56,12 @@ export class CollisionManager {
                 }
             }
         }
+        
+        // Add sloped, walkable ramps for any stairs models so players can descend between floor heights
+        try {
+            const { rasterizeStairsRamps } = await import('./stairs-rasterizer.js');
+            rasterizeStairsRamps(this, mapManager);
+        } catch (e) { console.warn('Stairs ramp rasterization failed:', e); }
     }
 
     worldToGridIdx(x, z) {

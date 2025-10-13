@@ -28,15 +28,19 @@ export class CollisionManager {
         const intersects = this.raycaster.intersectObjects(this.collidableObjects, true);
 
         if (intersects.length > 0) {
-            // Find the highest intersection point, in case there are overlapping meshes
-            let highestPoint = -Infinity;
+            // Prefer upward-facing surfaces (floor-like), but fall back to the highest intersection
+            let bestUpwardY = -Infinity;
+            let overallHighestY = -Infinity;
             for (const intersect of intersects) {
-                // Check that the normal is pointing mostly upwards (it's a floor, not a ceiling)
-                if (intersect.face.normal.y > 0.7) {
-                    highestPoint = Math.max(highestPoint, intersect.point.y);
+                const iy = intersect.point.y;
+                overallHighestY = Math.max(overallHighestY, iy);
+                // Prefer faces that are strongly upward-facing (floors). Use a threshold so steep stairs/ramps still count.
+                if (intersect.face && intersect.face.normal && intersect.face.normal.y > 0.7) {
+                    bestUpwardY = Math.max(bestUpwardY, iy);
                 }
             }
-            return highestPoint > -Infinity ? highestPoint : null;
+            // If we found an upward-facing surface, use its highest Y; otherwise fall back to the highest intersection.
+            return bestUpwardY > -Infinity ? bestUpwardY : overallHighestY;
         }
 
         return null;

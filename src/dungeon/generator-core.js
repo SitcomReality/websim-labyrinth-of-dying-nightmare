@@ -11,12 +11,14 @@ export class DungeonGenerator {
         this.config = dungeonConfig;
     }
 
-    generateLevel(seed, depth) {
+    generateLevel(seed, depth, options = {}) {
         const rng = new SeededRandom(seed);
         const pieces = [];
         const numPieces = rng.nextInt(this.config.levelSize[0], this.config.levelSize[1]);
 
-        const startingPieceName = Utils.getRandomStartingPiece(this.loader, rng) || Utils.getRandomPieceName(this.loader, 'corridor', rng);
+        const startingPieceName = options.attached
+            ? Utils.getRandomPieceName(this.loader, 'corridor', rng, { mustHaveExit: true })
+            : (Utils.getRandomStartingPiece(this.loader, rng) || Utils.getRandomPieceName(this.loader, 'corridor', rng));
         if (!startingPieceName) return [];
 
         let currentPiece = {

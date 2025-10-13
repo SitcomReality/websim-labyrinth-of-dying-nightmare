@@ -42,7 +42,7 @@ export class DungeonManager {
         
         // Generate level layout
         const levelSeed = this.baseSeed + floorNumber * 1000;
-        const pieces = this.generator.generateLevel(levelSeed, floorNumber);
+        const pieces = this.generator.generateLevel(levelSeed, floorNumber, { attached: !!attachToPosition });
         
         this.floorTracker.registerFloor(floorNumber);
         const addedObjectIds = new Set();
@@ -53,6 +53,20 @@ export class DungeonManager {
         // If attaching to a previous floor's exit, offset all pieces
         let baseOffset = attachToPosition ? attachToPosition.clone() : new THREE.Vector3(0, 0, 0);
         let baseRotation = attachToRotation || 0;
+        // If attaching to stairs, align the starting piece entrance to the stairs exit and flip outward
+        if (attachToPosition && pieces.length > 0) {
+            const firstPieceData = this.loader.getPiece(pieces[0].name)?.data;
+            const { entrance } = this.loader.getConnectors(firstPieceData);
+            if (entrance) {
+                const entranceLocalPos = new THREE.Vector3(entrance.position.x, entrance.position.y, entrance.position.z);
+                const entranceLocalYaw = entrance.rotation.y || 0;
+                const adjustedRotation = baseRotation + Math.PI - entranceLocalYaw;
+                const rotMat = new THREE.Matrix4().makeRotationY(adjustedRotation);
+                const rotatedEntrance = entranceLocalPos.clone().applyMatrix4(rotMat);
+                baseOffset = attachToPosition.clone().sub(rotatedEntrance);
+                baseRotation = adjustedRotation;
+            }
+        }
 
         for (let i = 0; i < pieces.length; i++) {
             const piece = pieces[i];

@@ -16,16 +16,7 @@ export class DungeonGenerator {
         const pieces = [];
         const numPieces = rng.nextInt(this.config.levelSize[0], this.config.levelSize[1]);
 
-        let startingPieceName;
-        if (depth === 0) {
-            // First floor can start with a room or deadend.
-            startingPieceName = Utils.getRandomStartingPiece(this.loader, rng) || Utils.getRandomPieceName(this.loader, 'corridor', rng);
-        } else {
-            // Subsequent floors must start with a piece that continues the path.
-            // A corridor or junction is best. choosePieceByWeight favors these.
-            startingPieceName = Utils.choosePieceByWeight(this.config, this.loader, rng);
-        }
-        
+        const startingPieceName = Utils.getRandomStartingPiece(this.loader, rng) || Utils.getRandomPieceName(this.loader, 'corridor', rng);
         if (!startingPieceName) return [];
 
         let currentPiece = {

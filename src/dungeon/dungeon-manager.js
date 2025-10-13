@@ -58,7 +58,7 @@ export class DungeonManager {
         }
 
         // After map objects are in the scene, (re)build collision in App
-        await this.app.collisionManager?.buildFromMap(this.app.mapManager);
+        this.app.collisionManager?.buildFromMap(this.app.mapManager);
 
         console.log(`Loaded level ${depth}`);
         return startPosition;

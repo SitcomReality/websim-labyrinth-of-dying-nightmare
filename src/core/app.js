@@ -35,7 +35,7 @@ export class App {
         
         // Collision system
         const { CollisionManager } = await import('../physics/collision-manager.js');
-        this.collisionManager = new CollisionManager(0.5);
+        this.collisionManager = new CollisionManager(this.sceneManager.scene, 0.5);
         
         // Initialize dungeon manager
         this.dungeonManager = new DungeonManager(this);
@@ -89,7 +89,7 @@ export class App {
             // Get the calculated start position from the dungeon manager
             const startPosition = await this.dungeonManager.startNewDungeon(seed);
             // build collision grid from placed map
-            await this.collisionManager.buildFromMap(this.mapManager);
+            this.collisionManager.buildFromMap(this.mapManager);
             // snap spawn to floor height
             const h = this.collisionManager.getHeightAt(startPosition.x, startPosition.z);
             if (h != null) startPosition.y = h + 0.2; // Raise character a bit more so initial jumps clear grounding tolerance

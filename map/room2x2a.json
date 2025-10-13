@@ -24,7 +24,8 @@
           "Navigation": {
             "isWalkable": true,
             "isNavigable": true
-          }
+          },
+          "collidable": true
         }
       },
       "wall": {

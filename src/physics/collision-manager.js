@@ -5,6 +5,7 @@ export class CollisionManager {
         this.scene = scene;
         this.raycaster = new THREE.Raycaster();
         this.collidableObjects = [];
+        this.PROBE_EPSILON = 0.1; // Distance to probe neighbouring locations for floor detection
     }
 
     buildFromMap(mapManager) {
@@ -20,10 +21,11 @@ export class CollisionManager {
         }
     }
 
-    getGroundHeight(x, z, checkDistance = 100) {
+    _internalRaycastForGroundHeight(x, z) {
         const rayOrigin = new THREE.Vector3(x, 50, z); // Start ray high up
         const rayDirection = new THREE.Vector3(0, -1, 0);
         this.raycaster.set(rayOrigin, rayDirection);
+        this.raycaster.far = 100; // Fixed distance for now
 
         const intersects = this.raycaster.intersectObjects(this.collidableObjects, true);
 
@@ -46,14 +48,44 @@ export class CollisionManager {
         return null;
     }
 
+    getGroundHeight(x, z) {
+        // 1. First try the center point
+        let height = this._internalRaycastForGroundHeight(x, z);
+
+        if (height !== null) {
+            return height;
+        }
+
+        // 2. If null (gap detected), probe surrounding points to handle seams/small gaps.
+        const E = this.PROBE_EPSILON;
+        
+        // Sample 8 surrounding points slightly offset from the center
+        const probes = [
+            this._internalRaycastForGroundHeight(x + E, z),
+            this._internalRaycastForGroundHeight(x - E, z),
+            this._internalRaycastForGroundHeight(x, z + E),
+            this._internalRaycastForGroundHeight(x, z - E),
+            this._internalRaycastForGroundHeight(x + E, z + E),
+            this._internalRaycastForGroundHeight(x - E, z - E),
+            this._internalRaycastForGroundHeight(x + E, z - E),
+            this._internalRaycastForGroundHeight(x - E, z + E),
+        ].filter(h => h !== null);
+
+        if (probes.length > 0) {
+            // If nearby ground is found, return the highest Y position among the probes.
+            return Math.max(...probes);
+        }
+
+        return null;
+    }
+
     isWalkable(x, z) {
-        // With raycasting, if we find ground, it's walkable.
-        // This simplifies logic significantly.
+        // Check if ground exists, using the probing method if necessary.
         return this.getGroundHeight(x, z) !== null;
     }
 
     getHeightAt(x, z) {
-        // This is the new primary method for the character controller.
+        // This is the primary method for the character controller.
         return this.getGroundHeight(x, z);
     }
 }

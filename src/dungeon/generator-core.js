@@ -57,14 +57,20 @@ export class DungeonGenerator {
             }
 
             if (currentPiece === null) {
-                // First piece on a subsequent floor: place it at origin facing forward
-                // The entrance should be at the origin (where stairs exit connects)
-                const newPiece = { 
-                    name: nextPieceName, 
-                    offset: new THREE.Vector3(0, 0, 0), 
-                    rotation: 0, 
-                    usedExitKeys: new Set(), 
-                    usedEntranceKey: Utils.connectorKey(entranceConnector) 
+                // First piece on a subsequent floor: compute a transform so the new piece's entrance
+                // aligns exactly with the stairs exit (treated as a connector at world origin).
+                const virtualExit = {
+                    id: 'virtual_exit_origin',
+                    position: { x: 0, y: 0, z: 0 },
+                    rotation: { x: 0, y: 0, z: 0 }
+                };
+                const { offset, rotation } = calculatePieceTransform(virtualExit, { offset: new THREE.Vector3(0,0,0), rotation: 0 }, entranceConnector);
+                const newPiece = {
+                    name: nextPieceName,
+                    offset,
+                    rotation,
+                    usedExitKeys: new Set(),
+                    usedEntranceKey: Utils.connectorKey(entranceConnector)
                 };
                 pieces.push(newPiece);
                 currentPiece = newPiece;

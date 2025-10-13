@@ -89,7 +89,7 @@ export class App {
             // Get the calculated start position from the dungeon manager
             const startPosition = await this.dungeonManager.startNewDungeon(seed);
             // build collision grid from placed map
-            this.collisionManager.buildFromMap(this.mapManager);
+            await this.collisionManager.buildFromMap(this.mapManager);
             // snap spawn to floor height
             const h = this.collisionManager.getHeightAt(startPosition.x, startPosition.z);
             if (h != null) startPosition.y = h + 0.2; // Raise character a bit more so initial jumps clear grounding tolerance

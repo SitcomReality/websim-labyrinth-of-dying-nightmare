@@ -7,7 +7,7 @@ export class CollisionManager {
         this.grid = []; // each cell: { walk: boolean, y: number|null }
     }
 
-    buildFromMap(mapManager) {
+    async buildFromMap(mapManager) {
         // Find bounds from walkable floor instances
         let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
         const floorTiles = [];

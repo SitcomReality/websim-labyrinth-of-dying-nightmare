@@ -16,7 +16,9 @@ export class DungeonGenerator {
         const pieces = [];
         const numPieces = rng.nextInt(this.config.levelSize[0], this.config.levelSize[1]);
 
-        const startingPieceName = Utils.getRandomStartingPiece(this.loader, rng) || Utils.getRandomPieceName(this.loader, 'corridor', rng);
+        const startingPieceName = (depth === 0)
+            ? (Utils.getRandomStartingPiece(this.loader, rng) || Utils.getRandomPieceName(this.loader, 'corridor', rng))
+            : Utils.getRandomPieceName(this.loader, rng.next() < 0.3 ? 'junction' : 'corridor', rng, { mustHaveExit: true });
         if (!startingPieceName) return [];
 
         let currentPiece = {

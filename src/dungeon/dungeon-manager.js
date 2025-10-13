@@ -37,7 +37,7 @@ export class DungeonManager {
         return startPosition;
     }
 
-    async generateAndLoadFloor(floorNumber, attachToPosition = null, attachToRotation = 0) {
+    async generateAndLoadFloor(floorNumber, attachToPosition = null, attachExitYaw = 0) {
         console.log(`Generating floor ${floorNumber}...`);
         
         // Generate level layout
@@ -50,9 +50,26 @@ export class DungeonManager {
         let startPosition = new THREE.Vector3(0, 0, 0);
         let transitionPieceInfo = null;
 
-        // If attaching to a previous floor's exit, offset all pieces
-        let baseOffset = attachToPosition ? attachToPosition.clone() : new THREE.Vector3(0, 0, 0);
-        let baseRotation = attachToRotation || 0;
+        // If attaching to a previous floor's exit, compute alignment so the first piece's entrance matches the stairs exit
+        let baseOffset = new THREE.Vector3(0, 0, 0);
+        let baseRotation = 0;
+        if (attachToPosition && pieces.length > 0) {
+            const firstPiece = pieces[0];
+            const firstData = this.loader.getPiece(firstPiece.name).data;
+            const { entrance: firstEntrance } = this.loader.getConnectors(firstData);
+            if (firstEntrance) {
+                const entranceLocalPos = new THREE.Vector3(firstEntrance.position.x, firstEntrance.position.y, firstEntrance.position.z);
+                const entranceLocalYaw = firstEntrance.rotation.y || 0;
+                const requiredEntranceWorldYaw = attachExitYaw + Math.PI;
+                baseRotation = requiredEntranceWorldYaw - entranceLocalYaw;
+                const rotMat = new THREE.Matrix4().makeRotationY(baseRotation);
+                const rotatedEntrance = entranceLocalPos.clone().applyMatrix4(rotMat);
+                baseOffset = attachToPosition.clone().sub(rotatedEntrance);
+            } else {
+                baseOffset = attachToPosition.clone();
+                baseRotation = attachExitYaw;
+            }
+        }
 
         for (let i = 0; i < pieces.length; i++) {
             const piece = pieces[i];
@@ -97,13 +114,13 @@ export class DungeonManager {
 
             if (isTransition) {
                 transitionPieceInfo = pieceInfo;
-                // Find the lower exit connector position for this transition piece
-                const exitPosition = this.findTransitionExitPosition(pieceData.data, finalOffset, finalRotation);
-                this.transitionDetector.registerTransitionZone(floorNumber, exitPosition, 8);
+                const exitInfo = this.findTransitionExitInfo(pieceData.data, finalOffset, finalRotation);
+                this.transitionDetector.registerTransitionZone(floorNumber, exitInfo.position, 8);
                 this.floorTracker.setTransitionPiece(floorNumber, {
                     ...pieceInfo,
-                    exitPosition,
-                    exitRotation: finalRotation
+                    exitPosition: exitInfo.position,
+                    exitRotation: finalRotation,
+                    exitYaw: exitInfo.yaw
                 });
             }
 
@@ -126,26 +143,22 @@ export class DungeonManager {
         return startPosition;
     }
 
-    findTransitionExitPosition(pieceData, offset, rotation) {
-        // Find the lower exit connector (the one that's not at y=0)
+    findTransitionExitInfo(pieceData, offset, rotation) {
         const connectorInstances = pieceData.instances['Connection Point'] || [];
-        
         for (const inst of connectorInstances) {
             const pos = inst.pos || [0, 0, 0];
+            const rot = inst.rot || [0, 0, 0];
             const localPos = new THREE.Vector3(pos[0], pos[1], pos[2]);
-            
-            // The lower exit should be at a negative Y (like -8 for the shop)
+            const localYaw = rot[1] || 0;
             if (localPos.y < -1) {
-                // Transform to world position
                 const rotMatrix = new THREE.Matrix4().makeRotationY(rotation);
-                localPos.applyMatrix4(rotMatrix);
-                localPos.add(offset);
-                return localPos;
+                const worldPos = localPos.clone().applyMatrix4(rotMatrix).add(offset);
+                const worldYaw = rotation + localYaw;
+                return { position: worldPos, yaw: worldYaw };
             }
         }
-        
-        // Fallback: use the piece center but lowered
-        return offset.clone().add(new THREE.Vector3(0, -8, 0));
+        const fallbackPos = offset.clone().add(new THREE.Vector3(0, -8, 0));
+        return { position: fallbackPos, yaw: rotation };
     }
 
     transformPieceData(data, offset, rotation) {
@@ -187,7 +200,7 @@ export class DungeonManager {
             await this.generateAndLoadFloor(
                 nextFloor, 
                 transitionInfo.exitPosition,
-                transitionInfo.exitRotation
+                transitionInfo.exitYaw
             );
 
             // Unload previous floor (if it exists) but keep the transition piece from previous floor

@@ -35,7 +35,13 @@
         }
       },
       "stairs long": {
-        "type": "model"
+        "type": "model",
+        "components": {
+          "Navigation": {
+            "isWalkable": true,
+            "isNavigable": true
+          }
+        }
       },
       "floor tile large": {
         "type": "model",

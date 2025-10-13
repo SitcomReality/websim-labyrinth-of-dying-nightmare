@@ -56,43 +56,6 @@ export class CollisionManager {
                 }
             }
         }
-        // Add ramps for stairs: mark as walkable with interpolated heights
-        const stairs = mapManager.objects.filter(o => o.assetName && o.assetName.startsWith('stairs'));
-        for (const s of stairs) {
-            const center = s.position;
-            const yaw = s.rotation?.y || 0;
-            const dir = new THREE.Vector2(Math.sin(yaw), Math.cos(yaw)); // X,Z forward
-            const perp = new THREE.Vector2(-dir.y, dir.x);
-
-            // Approximate footprint and endpoints (length ~8, width ~4)
-            const halfLen = 4; const halfWid = 2;
-            const topPos = { x: center.x - dir.x * halfLen, z: center.z - dir.y * halfLen };
-            const botPos = { x: center.x + dir.x * halfLen, z: center.z + dir.y * halfLen };
-
-            // Estimate heights from nearby floor cells; fallback to object Y
-            const sampleHeight = (p) => {
-                const h = this.getHeightAt(p.x, p.z);
-                return h != null ? h : (center.y || 0);
-            };
-            const topY = sampleHeight(topPos);
-            const botY = sampleHeight(botPos);
-
-            // Sample along the ramp and fill grid cells
-            const stepsLen = Math.ceil((halfLen * 2) / this.cellSize);
-            const stepsWid = Math.ceil((halfWid * 2) / this.cellSize);
-            for (let i = 0; i <= stepsLen; i++) {
-                const t = i / stepsLen;
-                const px = center.x + dir.x * ((t - 0.5) * 2 * halfLen);
-                const pz = center.z + dir.y * ((t - 0.5) * 2 * halfLen);
-                const y = topY + (botY - topY) * t;
-                for (let j = -stepsWid; j <= stepsWid; j++) {
-                    const ox = px + perp.x * (j * this.cellSize * 0.5);
-                    const oz = pz + perp.y * (j * this.cellSize * 0.5);
-                    const c = this.getCell(ox, oz);
-                    if (c) { c.walk = true; c.y = y; }
-                }
-            }
-        }
     }
 
     worldToGridIdx(x, z) {

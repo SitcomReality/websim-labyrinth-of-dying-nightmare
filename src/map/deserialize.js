@@ -134,6 +134,14 @@ export async function deserializeMap(data, mapManager, assetManager) {
 
             const components = inst.components || def.components || {};
 
+            // Treat stair models as walkable surfaces so players can step onto/descend them.
+            // Many stair assets are named with 'stairs' in the assetName; ensure Navigation is present.
+            if (/stairs/i.test(assetName)) {
+                components.Navigation = components.Navigation || {};
+                components.Navigation.isWalkable = true;
+                components.Navigation.isNavigable = true;
+            }
+
             const mapObject = {
                 id: inst.id, assetName, object: objectInstance, name: inst.name || assetName, type: objectType,
                 position: container.position.clone(), rotation: container.rotation.clone(),

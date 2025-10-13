@@ -1,4 +1,4 @@
-import *s THREE from 'three';
+import * as THREE from 'three';
 
 export class CollisionManager {
     constructor(scene, cellSize = 0.5) {

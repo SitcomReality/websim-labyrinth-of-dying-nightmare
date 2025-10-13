@@ -12,11 +12,8 @@ export class CollisionManager {
         this.collidableObjects = [];
         for (const obj of mapManager.objects) {
             // New system: check for a 'collidable' component flag
-            if (obj.components?.collidable) {
-                // We need to add the actual mesh, not the MapObject wrapper
-                if (obj.object?.isObject3D) {
-                    this.collidableObjects.push(obj.object);
-                }
+            if (obj.components?.collidable || obj.components?.Navigation?.isWalkable) {
+                if (obj.object?.isObject3D) this.collidableObjects.push(obj.object);
             }
         }
     }

@@ -65,10 +65,12 @@ export class DungeonGenerator {
                     rotation: { x: 0, y: 0, z: 0 }
                 };
                 const { offset, rotation } = calculatePieceTransform(virtualExit, { offset: new THREE.Vector3(0,0,0), rotation: 0 }, entranceConnector);
+                // Align the first piece with the stairs facing: apply an extra -90deg rotation so it points forward from the stairs
+                const adjustedRotation = rotation - Math.PI / 2;
                 const newPiece = {
                     name: nextPieceName,
                     offset,
-                    rotation,
+                    rotation: adjustedRotation,
                     usedExitKeys: new Set(),
                     usedEntranceKey: Utils.connectorKey(entranceConnector)
                 };

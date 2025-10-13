@@ -16,38 +16,32 @@ export class DungeonGenerator {
         const pieces = [];
         const numPieces = rng.nextInt(this.config.levelSize[0], this.config.levelSize[1]);
 
-        const startingPieceName = (depth === 0)
-            ? (Utils.getRandomStartingPiece(this.loader, rng) || Utils.getRandomPieceName(this.loader, 'corridor', rng))
-            : Utils.getRandomPieceName(this.loader, rng.next() < 0.3 ? 'junction' : 'corridor', rng, { mustHaveExit: true });
-        if (!startingPieceName) return [];
+        // For depth 0 (first floor), start with a dead-end or room
+        // For depth > 0 (subsequent floors), skip the starting piece since stairs serve as the entrance
+        let currentPiece;
+        
+        if (depth === 0) {
+            const startingPieceName = Utils.getRandomStartingPiece(this.loader, rng) || Utils.getRandomPieceName(this.loader, 'corridor', rng);
+            if (!startingPieceName) return [];
 
-        let currentPiece = {
-            name: startingPieceName,
-            offset: new THREE.Vector3(0,0,0),
-            rotation: 0,
-            usedExitKeys: new Set()
-        };
-        pieces.push(currentPiece);
+            currentPiece = {
+                name: startingPieceName,
+                offset: new THREE.Vector3(0,0,0),
+                rotation: 0,
+                usedExitKeys: new Set()
+            };
+            pieces.push(currentPiece);
+        } else {
+            // For subsequent floors, create a virtual starting point at origin
+            // This represents where the stairs from the previous floor will connect
+            // We'll start building from the first corridor/junction
+            currentPiece = null;
+        }
 
         let junctionCountdown = rng.nextInt(this.config.junctionIntervalRange[0], this.config.junctionIntervalRange[1]);
         let corridorsSinceRoom = 0;
 
         for (let i = 0; i < numPieces; i++) {
-            const currentPieceData = this.loader.getPiece(currentPiece.name).data;
-            const conns = this.loader.getConnectors(currentPieceData);
-            let available = [...(conns.exits || [])];
-            if (conns.entrance) available.push(conns.entrance);
-            available = available.filter(c => {
-                const key = Utils.connectorKey(c);
-                return !(currentPiece.usedExitKeys?.has(key)) && key !== currentPiece.usedEntranceKey;
-            });
-            if (available.length === 0) {
-                console.warn(`Chain broken: piece ${currentPiece.name} has no available connectors.`);
-                break;
-            }
-            const exitConnector = rng.choice(available);
-            const exitKey = Utils.connectorKey(exitConnector);
-
             let nextType = null;
             if (junctionCountdown <= 0) nextType = 'junction';
             else if (corridorsSinceRoom >= this.config.roomEveryKCorridors) nextType = 'room';
@@ -62,11 +56,41 @@ export class DungeonGenerator {
                 continue;
             }
 
-            const { offset, rotation } = calculatePieceTransform(exitConnector, currentPiece, entranceConnector);
-            const newPiece = { name: nextPieceName, offset, rotation, usedExitKeys: new Set(), usedEntranceKey: Utils.connectorKey(entranceConnector) };
-            currentPiece.usedExitKeys.add(exitKey);
-            pieces.push(newPiece);
-            currentPiece = newPiece;
+            if (currentPiece === null) {
+                // First piece on a subsequent floor: place it at origin facing forward
+                // The entrance should be at the origin (where stairs exit connects)
+                const newPiece = { 
+                    name: nextPieceName, 
+                    offset: new THREE.Vector3(0, 0, 0), 
+                    rotation: 0, 
+                    usedExitKeys: new Set(), 
+                    usedEntranceKey: Utils.connectorKey(entranceConnector) 
+                };
+                pieces.push(newPiece);
+                currentPiece = newPiece;
+            } else {
+                // Normal piece placement: attach to current piece's exit
+                const currentPieceData = this.loader.getPiece(currentPiece.name).data;
+                const conns = this.loader.getConnectors(currentPieceData);
+                let available = [...(conns.exits || [])];
+                if (conns.entrance) available.push(conns.entrance);
+                available = available.filter(c => {
+                    const key = Utils.connectorKey(c);
+                    return !(currentPiece.usedExitKeys?.has(key)) && key !== currentPiece.usedEntranceKey;
+                });
+                if (available.length === 0) {
+                    console.warn(`Chain broken: piece ${currentPiece.name} has no available connectors.`);
+                    break;
+                }
+                const exitConnector = rng.choice(available);
+                const exitKey = Utils.connectorKey(exitConnector);
+
+                const { offset, rotation } = calculatePieceTransform(exitConnector, currentPiece, entranceConnector);
+                const newPiece = { name: nextPieceName, offset, rotation, usedExitKeys: new Set(), usedEntranceKey: Utils.connectorKey(entranceConnector) };
+                currentPiece.usedExitKeys.add(exitKey);
+                pieces.push(newPiece);
+                currentPiece = newPiece;
+            }
 
             const placedTypeTags = this.loader.getPiece(nextPieceName).typeTags || [];
             const placedType = placedTypeTags.includes('junction') ? 'junction' : placedTypeTags.includes('room') ? 'room' : 'corridor';
